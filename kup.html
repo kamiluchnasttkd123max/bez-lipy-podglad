@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#121213"><link rel="icon" type="image/png" href="/img/icon-512.png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,800;1,900&family=Inter:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/sub.css"><title>Kup trening · bez Lipy</title><meta name="description" content="Kup konsultację, trening albo pakiet treningów personalnych w studiu bez Lipy we Wrocławiu. Płatność online przez PayU."><link rel="canonical" href="https://treningbezlipy.pl/kup.html">
+<style>
+.card{background:var(--graphite);border:1px solid var(--line);border-radius:10px;padding:24px;margin:26px 0}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;border:1.5px solid var(--line);border-radius:8px;padding:14px 16px;cursor:pointer}
+.opt:has(input:checked){border-color:var(--red)}
+.opt input{accent-color:var(--red);width:20px;height:20px;flex:none}
+.opt .t{flex:1;line-height:1.35}.opt b{display:block;color:#fff}.opt small{display:block;color:var(--muted);font-size:13.5px;margin-top:3px}
+@media(max-width:520px){.wrap{padding:0 16px}.card{padding:14px}.opt{padding:12px;gap:10px}.opt .pr{font-size:19px}}
+.opt .pr{font-family:Montserrat,sans-serif;font-weight:900;font-style:italic;font-size:22px;white-space:nowrap;color:#fff}
+label.f{display:block;font-size:14px;color:var(--muted);margin:18px 0 6px}
+input[type=text],input[type=email],input[type=tel]{width:100%;padding:14px 16px;border-radius:6px;border:1px solid var(--line);background:var(--ink);color:var(--text);font:inherit}
+.check{display:flex;gap:12px;align-items:flex-start;margin-top:16px;font-size:15px;color:#d6d0c9}.check input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--red)}
+button.btn{width:100%;border:0;cursor:pointer;font-size:16px;padding:18px}
+button.btn[disabled]{opacity:.6;cursor:wait}
+.err{background:#3a1216;border:1px solid var(--red);border-radius:6px;padding:12px 16px;margin-top:18px;color:#fff}
+.pay{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.pay span{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;color:var(--muted)}
+</style></head><body>
+<header><div class="wrap"><a href="/" class="logo"><span class="b">bez</span> <span class="l">Lipy</span></a><a href="/#cennik" class="back">← Cennik</a></div></header>
+<main><div class="wrap">
+<h1>Kup <em>trening</em></h1>
+<p>Wybierz, co kupujesz, podaj dane i&nbsp;zapłać online przez PayU. Po płatności odezwiemy się w&nbsp;ciągu jednego dnia roboczego i&nbsp;umówimy pierwszy termin.</p>
+
+<form id="kup" class="card" novalidate>
+  <div class="opts" role="radiogroup" aria-label="Co kupujesz">
+    <label class="opt"><input type="radio" name="p" value="konsultacja"><span class="t"><b>Konsultacja z testami</b><small>60 minut · koszt odliczamy od pierwszego pakietu</small></span><span class="pr">199 zł</span></label>
+    <label class="opt"><input type="radio" name="p" value="pojedynczy"><span class="t"><b>Trening personalny 1:1</b><small>60 minut · ważny 4 tygodnie od zakupu</small></span><span class="pr">260 zł</span></label>
+    <label class="opt"><input type="radio" name="p" value="pakiet5"><span class="t"><b>Pakiet 5 treningów 1:1</b><small>230 zł za trening · ważny 6 tygodni</small></span><span class="pr">1150 zł</span></label>
+    <label class="opt"><input type="radio" name="p" value="pakiet10" checked><span class="t"><b>Pakiet 10 treningów 1:1</b><small>210 zł za trening · ważny 12 tygodni</small></span><span class="pr">2100 zł</span></label>
+    <label class="opt"><input type="radio" name="p" value="duo10"><span class="t"><b>Duo: 10 treningów we dwoje</b><small>150 zł za osobę za trening · ważny 12 tygodni</small></span><span class="pr">3000 zł</span></label>
+  </div>
+  <p class="meta" style="margin:12px 0 0">Ważność pakietu liczymy od pierwszego treningu. Ceny brutto.</p>
+
+  <label class="f" for="n">Imię i nazwisko</label>
+  <input id="n" type="text" name="name" required maxlength="80" autocomplete="name">
+  <label class="f" for="m">E-mail</label>
+  <input id="m" type="email" name="email" required maxlength="120" autocomplete="email">
+  <label class="f" for="t">Telefon</label>
+  <input id="t" type="tel" name="phone" required maxlength="20" autocomplete="tel">
+
+  <label class="check"><input type="checkbox" name="rules" required> <span>Akceptuję <a href="/regulamin.html" target="_blank">regulamin</a> i&nbsp;zapoznałem/am się z&nbsp;<a href="/polityka-prywatnosci.html" target="_blank">polityką prywatności</a>.</span></label>
+  <label class="check"><input type="checkbox" name="early"> <span>Chcę zacząć treningi przed upływem 14 dni od zakupu. Wiem, że jeśli odstąpię od umowy, zapłacę za treningi już wykonane.</span></label>
+
+  <div class="err" id="err" hidden></div>
+  <button class="btn" id="go">Przejdź do płatności</button>
+  <div class="pay"><span>BLIK</span><span>szybki przelew</span><span>karta</span><span>raty PayU</span></div>
+</form>
+
+<p class="meta">Sprzedawca: LINDEN CENTER sp. z o.o., ul. Cynamonowa 33C, 51-180 Wrocław, NIP 8952269883, KRS 0001085244. Płatności obsługuje PayU S.A.</p>
+</div></main>
+<footer><div class="wrap">© 2026 bez Lipy · Studio Treningu Personalnego · Lipa Piotrowska, Wrocław · <a href="/regulamin.html">Regulamin</a> · <a href="/polityka-prywatnosci.html">Polityka prywatności</a></div></footer>
+<script>
+(function(){
+  var API='https://bez-lipy-kup.kamil-uchnast-tkd.workers.dev/zamow';
+  var f=document.getElementById('kup'),err=document.getElementById('err'),go=document.getElementById('go');
+  var p=new URLSearchParams(location.search).get('p');
+  if(p){var r=f.querySelector('input[name=p][value="'+p+'"]');if(r)r.checked=true;}
+  function show(m){err.textContent=m;err.hidden=false;go.disabled=false;go.textContent='Przejdź do płatności';}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();err.hidden=true;
+    var d={p:(f.querySelector('input[name=p]:checked')||{}).value,name:f.name.value.trim(),email:f.email.value.trim(),phone:f.phone.value.trim(),rules:f.rules.checked,early:f.early.checked};
+    if(!d.p||!d.name||!f.email.checkValidity()||!d.email||d.phone.replace(/\D/g,'').length<9||!d.rules){show('Uzupełnij imię i nazwisko, e-mail, telefon i zaakceptuj regulamin.');return;}
+    go.disabled=true;go.textContent='Łączę z PayU…';
+    fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)})
+      .then(function(r){return r.json();})
+      .then(function(j){if(j.redirect)location.href=j.redirect;else show(j.error||'Coś poszło nie tak. Napisz do nas na treningbezlipy@gmail.com.');})
+      .catch(function(){show('Brak połączenia. Spróbuj za chwilę albo napisz do nas na treningbezlipy@gmail.com.');});
+  });
+})();
+</script>
+</body></html>
